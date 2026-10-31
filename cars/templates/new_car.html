@@ -1,16 +1,149 @@
 {% extends "base.html" %}
 
 {% block content %}
+<style>
+  .form-page-container {
+    max-width: 720px;
+    margin: 0 auto;
+    background: linear-gradient(145deg, #1e293b 0%, #151d2c 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  }
 
-    <form method="post"  enctype="multipart/form-data">
-        {% csrf_token %}
+  .form-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    text-align: center;
+  }
 
-            <table>
-                {{ form.as_table }}
-            </table>
-            
-            <input type="submit" value="Cadastrar" class="btn btn-primary">
+  .form-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
 
-    </form>
+  .form-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
 
+  .form-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 16px;
+  }
+
+  .form-table th {
+    width: 32%;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    vertical-align: middle;
+    padding-right: 16px;
+  }
+
+  .form-table td {
+    width: 68%;
+  }
+
+  .form-table input[type="text"],
+  .form-table input[type="number"],
+  .form-table select,
+  .form-table textarea {
+    width: 100%;
+    background-color: #0f172a;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #fff;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+
+  .form-table input:focus,
+  .form-table select:focus,
+  .form-table textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  }
+
+  .form-table input[type="file"] {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .form-table textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  .helptext {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .errorlist {
+    list-style: none;
+    color: var(--danger);
+    font-size: 12px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .ai-badge-note {
+    background: rgba(37, 99, 235, 0.1);
+    border: 1px solid rgba(37, 99, 235, 0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: #93c5fd;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+</style>
+
+<div class="form-page-container">
+  <div class="form-header">
+    <h1 class="form-title">🏎️ Cadastrar Novo Veículo</h1>
+    <p class="form-subtitle">Insira as especificações técnicas para inclusão imediata no estoque do showroom.</p>
+  </div>
+
+  <div class="ai-badge-note">
+    <span>💡</span>
+    <span><strong>Dica Inteligente:</strong> Se o campo <em>Bio</em> for deixado em branco, nossa IA (OpenAI GPT-4o) gerará automaticamente uma descrição persuasiva de vendas ao salvar!</span>
+  </div>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <table class="form-table">
+      {{ form.as_table }}
+    </table>
+
+    <div class="form-actions">
+      <a href="{% url 'cars_list' %}" class="btn btn-secondary">Cancelar</a>
+      <button type="submit" class="btn btn-primary">💾 Salvar e Integrar ao Estoque</button>
+    </div>
+  </form>
+</div>
 {% endblock %}

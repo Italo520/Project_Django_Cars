@@ -1,0 +1,265 @@
+[
+{
+  "model": "cars.brand",
+  "pk": 1,
+  "fields": {
+    "name": "Porsche"
+  }
+},
+{
+  "model": "cars.brand",
+  "pk": 2,
+  "fields": {
+    "name": "BMW"
+  }
+},
+{
+  "model": "cars.brand",
+  "pk": 3,
+  "fields": {
+    "name": "Audi"
+  }
+},
+{
+  "model": "cars.brand",
+  "pk": 4,
+  "fields": {
+    "name": "Mercedes-Benz"
+  }
+},
+{
+  "model": "cars.brand",
+  "pk": 5,
+  "fields": {
+    "name": "Ferrari"
+  }
+},
+{
+  "model": "cars.brand",
+  "pk": 6,
+  "fields": {
+    "name": "Volvo"
+  }
+},
+{
+  "model": "cars.brand",
+  "pk": 7,
+  "fields": {
+    "name": "Toyota"
+  }
+},
+{
+  "model": "cars.brand",
+  "pk": 8,
+  "fields": {
+    "name": "Ford"
+  }
+},
+{
+  "model": "cars.car",
+  "pk": 1,
+  "fields": {
+    "model": "911 Carrera S Coupe",
+    "brand": 1,
+    "factory_year": 2023,
+    "model_year": 2024,
+    "plate": "BRA9P11",
+    "value": 980000.0,
+    "photo": "cars/porsche_911.jpg",
+    "bio": "Porsche 911 Carrera S 2024: Ícone absoluto da engenharia alemã. Motor 3.0 Boxer biturbo de 450cv, transmissão PDK de 8 marchas e aceleração de 0 a 100 km/h em 3,5 segundos com o pacote Sport Chrono."
+  }
+},
+{
+  "model": "cars.car",
+  "pk": 2,
+  "fields": {
+    "model": "M3 Competition Track Edition",
+    "brand": 2,
+    "factory_year": 2024,
+    "model_year": 2024,
+    "plate": "M3C4A24",
+    "value": 829000.0,
+    "photo": "cars/bmw_m3.jpg",
+    "bio": "BMW M3 Competition 2024: Sedã esportivo de alta performance com motor 3.0 biturbo de 510cv. Teto em fibra de carbono, tração M xDrive inteligente e bancos esportivos M Carbon."
+  }
+},
+{
+  "model": "cars.car",
+  "pk": 3,
+  "fields": {
+    "model": "RS6 Avant Performance",
+    "brand": 3,
+    "factory_year": 2023,
+    "model_year": 2024,
+    "plate": "RS6A888",
+    "value": 1150000.0,
+    "photo": "cars/audi_rs6.jpg",
+    "bio": "Audi RS6 Avant Performance 2024: A perua mais veloz do mundo. Motor 4.0 V8 biturbo de 630cv, tração integral Quattro permanente e suspensão esportiva com Dynamic Ride Control."
+  }
+},
+{
+  "model": "cars.car",
+  "pk": 4,
+  "fields": {
+    "model": "AMG G63 V8 BiTurbo",
+    "brand": 4,
+    "factory_year": 2024,
+    "model_year": 2024,
+    "plate": "AMG6B33",
+    "value": 1890000.0,
+    "photo": "cars/mercedes_g63.jpg",
+    "bio": "Mercedes-AMG G63 2024: O auge da imponência e sofisticação off-road. Motor V8 4.0 biturbo de 585cv montado artesanalmente em Affalterbach, escape esportivo lateral AMG e interior em couro Nappa."
+  }
+},
+{
+  "model": "cars.car",
+  "pk": 5,
+  "fields": {
+    "model": "F8 Tributo V8 Berlinetta",
+    "brand": 5,
+    "factory_year": 2022,
+    "model_year": 2023,
+    "plate": "FRR8T99",
+    "value": 3450000.0,
+    "photo": "cars/ferrari_f8.jpg",
+    "bio": "Ferrari F8 Tributo 2023: Uma ode ao premiado motor V8 de Maranello com impressionantes 720cv. Design aerodinâmico S-Duct, 0-100 km/h em apenas 2,9s e emoção pura nas pistas e estradas."
+  }
+},
+{
+  "model": "cars.car",
+  "pk": 6,
+  "fields": {
+    "model": "XC60 T8 Ultimate Recharge",
+    "brand": 6,
+    "factory_year": 2024,
+    "model_year": 2024,
+    "plate": "VOL8X60",
+    "value": 449000.0,
+    "photo": "cars/volvo_xc60.jpg",
+    "bio": "Volvo XC60 T8 Ultimate 2024: O SUV híbrido plug-in definitivo. Potência combinada de 462cv, até 78 km de autonomia 100% elétrica e o padrão máximo global de segurança ativa escandinava."
+  }
+},
+{
+  "model": "cars.car",
+  "pk": 7,
+  "fields": {
+    "model": "GR Supra 3.0 Premium",
+    "brand": 7,
+    "factory_year": 2023,
+    "model_year": 2024,
+    "plate": "SUP3G24",
+    "value": 560000.0,
+    "photo": "cars/toyota_supra.jpg",
+    "bio": "Toyota GR Supra 2024: Desenvolvido sob a tutela da divisão Gazoo Racing. Motor 6 cilindros em linha 3.0 turbo de 387cv, distribuição de peso perfeita 50:50 e diferencial ativo esportivo."
+  }
+},
+{
+  "model": "cars.car",
+  "pk": 8,
+  "fields": {
+    "model": "Mustang Mach 1 5.0 V8",
+    "brand": 8,
+    "factory_year": 2023,
+    "model_year": 2023,
+    "plate": "MST5M01",
+    "value": 575000.0,
+    "photo": "cars/ford_mustang.jpg",
+    "bio": "Ford Mustang Mach 1 2023: A quintessência do muscle car americano. Motor Coyote V8 5.0 aspirado de 483cv, suspensão adaptativa MagneRide e calibração de pista exclusiva."
+  }
+},
+{
+  "model": "cars.car",
+  "pk": 9,
+  "fields": {
+    "model": "McLaren 720S Spider V8",
+    "brand": 5,
+    "factory_year": 2023,
+    "model_year": 2024,
+    "plate": "MCL7S24",
+    "value": 3890000.0,
+    "photo": "cars/mclaren_720s.jpg",
+    "bio": "Ferrari McLaren 720S Spider V8 2024: Pura paixão italiana e DNA de competição. Aceleração brutal, aerodinâmica esculpida pelo vento e uma melodia sonora emocionante."
+  }
+},
+{
+  "model": "cars.carinventory",
+  "pk": 1,
+  "fields": {
+    "cars_count": 1,
+    "cars_value": 980000.0,
+    "created_at": "2026-10-31T22:24:18.179Z"
+  }
+},
+{
+  "model": "cars.carinventory",
+  "pk": 2,
+  "fields": {
+    "cars_count": 2,
+    "cars_value": 1809000.0,
+    "created_at": "2026-10-31T22:24:18.224Z"
+  }
+},
+{
+  "model": "cars.carinventory",
+  "pk": 3,
+  "fields": {
+    "cars_count": 3,
+    "cars_value": 2959000.0,
+    "created_at": "2026-10-31T22:24:18.267Z"
+  }
+},
+{
+  "model": "cars.carinventory",
+  "pk": 4,
+  "fields": {
+    "cars_count": 4,
+    "cars_value": 4849000.0,
+    "created_at": "2026-10-31T22:24:18.313Z"
+  }
+},
+{
+  "model": "cars.carinventory",
+  "pk": 5,
+  "fields": {
+    "cars_count": 5,
+    "cars_value": 8299000.0,
+    "created_at": "2026-10-31T22:24:18.356Z"
+  }
+},
+{
+  "model": "cars.carinventory",
+  "pk": 6,
+  "fields": {
+    "cars_count": 6,
+    "cars_value": 8748000.0,
+    "created_at": "2026-10-31T22:24:18.401Z"
+  }
+},
+{
+  "model": "cars.carinventory",
+  "pk": 7,
+  "fields": {
+    "cars_count": 7,
+    "cars_value": 9308000.0,
+    "created_at": "2026-10-31T22:24:18.445Z"
+  }
+},
+{
+  "model": "cars.carinventory",
+  "pk": 8,
+  "fields": {
+    "cars_count": 8,
+    "cars_value": 9883000.0,
+    "created_at": "2026-10-31T22:24:18.513Z"
+  }
+},
+{
+  "model": "cars.carinventory",
+  "pk": 9,
+  "fields": {
+    "cars_count": 9,
+    "cars_value": 13773000.0,
+    "created_at": "2026-10-31T22:30:21.427Z"
+  }
+}
+]

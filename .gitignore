@@ -1,7 +1,36 @@
-*.pyc
-__pycache__/
-db.sqlite3
-.env
+# Ambientes Virtuais Python
+.venv/
 venv/
+env/
+ENV/
+
+# Bytecode e Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Banco de Dados SQLite Local
+*.sqlite3
+db.sqlite3
+
+# Variáveis de Ambiente e Credenciais Locais
+.env*
+!.env.example
+
+# IDEs e Editores
 .vscode/
-media/
+.idea/
+
+# Arquivos de Mídia e Uploads
+media/*
+!media/cars/
+!media/cars/**
+
+# Arquivos Temporários de Automação
+node_modules/
+tmp_frames/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

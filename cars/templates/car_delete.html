@@ -1,63 +1,72 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <style>
-    .buttons-container {
-      display: flex;
-      justify-content: center;
-      margin-top: 20px;
-      margin-bottom: 20px;
-    }
+<style>
+  .delete-container {
+    max-width: 540px;
+    margin: 40px auto;
+    background: linear-gradient(145deg, #1e293b 0%, #151d2c 100%);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(239, 68, 68, 0.15);
+  }
 
-    .btn {
-      display: inline-block;
-      background-color: #0096c7;
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      font-size: 16px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background-color 0.3s ease-in-out;
-      margin: 0 10px;
-    }
+  .delete-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
 
-    .btn:hover {
-      background-color: #108eb8;
-    }
+  .delete-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 12px;
+  }
 
-    .btn-danger {
-      background-color: #d9534f;
-      text-decoration: none !important;
-    }
+  .delete-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
 
-    .btn-danger:hover {
-      background-color: #d2221c;
-    }
+  .car-delete-preview {
+    background-color: #0f172a;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
 
-    .error-message {
-      color: #d9534f;
-      font-size: 14px;
-      margin-top: 5px;
-    }
+  .delete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+  }
+</style>
 
-    a {
-      text-decoration: none !important;
-    }
-  </style>
-  <div class="card">
-    <div class="card-header">
-      <h1 class="card-title">Deletar Carro</h1>
-    </div>
-    <div class="card-body">
-      <p>Tem certeza que deseja deletar o carro <strong>{{ object.brand }} {{ object.model }}</strong>?</p>
-      <form method="post">
-        {% csrf_token %}
-        <div class="buttons-container">
-          <button type="submit" class="btn btn-danger">Deletar Carro</button>
-          <a href="{% url 'car_update' pk=object.pk %}" class="btn btn-secondary">Cancelar</a>
-        </div>
-      </form>
-    </div>
+<div class="delete-container">
+  <div class="delete-icon">⚠️</div>
+  <h1 class="delete-title">Remover Veículo do Estoque?</h1>
+  <p class="delete-text">
+    Esta operação removerá o veículo permanentemente do catálogo e recalculará o valor total do inventário em <strong>CarInventory</strong> via signals.
+  </p>
+
+  <div class="car-delete-preview">
+    <p><strong>Veículo:</strong> {{ object.brand.name }} {{ object.model }}</p>
+    <p><strong>Placa:</strong> {{ object.plate|default:'N/D' }}</p>
+    <p><strong>Valor Atual:</strong> R$ {{ object.value|floatformat:2 }}</p>
   </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="delete-actions">
+      <a href="{% url 'car_detail' pk=object.pk %}" class="btn btn-secondary">Cancelar</a>
+      <button type="submit" class="btn btn-danger">Sim, Confirmar Exclusão</button>
+    </div>
+  </form>
+</div>
 {% endblock %}

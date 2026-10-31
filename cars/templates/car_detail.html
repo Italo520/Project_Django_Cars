@@ -1,103 +1,223 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <style>
-    .car-card {
-      background-color: #e3e1e1;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-      border-radius: 10px;
-      overflow: hidden;
-      text-align: center;
-      transition: all 0.3s ease;
-      max-width: 500px;
-      margin: 20px auto 0;
-      margin-bottom: 20px;
-    }
+<style>
+  .detail-breadcrumb {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
 
-    .car-card:hover {
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-      transform: translateY(-2px);
-    }
+  .detail-breadcrumb a {
+    color: var(--primary);
+    text-decoration: none;
+  }
 
-    .car-card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-    }
+  .detail-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    background: linear-gradient(145deg, #1e293b 0%, #151d2c 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  }
 
-    .car-card h2 {
-      font-size: 1.5rem;
-      margin: 10px;
-    }
+  .detail-image-box {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 420px;
+    background-color: #0b1120;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
 
-    .car-card p {
-      font-size: 1rem;
-      margin-bottom: 10px;
-    }
+  .detail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 
-    .buttons-container {
-      display: flex;
-      justify-content: center;
-      margin-top: 20px;
-      margin-bottom: 20px;
-    }
+  .detail-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
 
-    .btn {
-      display: inline-block;
-      background-color: #0096c7;
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      font-size: 16px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background-color 0.3s ease-in-out;
-      margin: 0 10px;
-    }
+  .detail-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
 
-    .btn:hover {
-      background-color: #108eb8;
-    }
+  .detail-brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
 
-    .btn-danger {
-      background-color: #d9534f;
-      text-decoration: none !important;
-    }
+  .detail-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
 
-    .btn-danger:hover {
-      background-color: #d2221c;
-    }
+  .detail-price-box {
+    margin-top: 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
 
-    .error-message {
-      color: #d9534f;
-      font-size: 14px;
-      margin-top: 5px;
-    }
+  .detail-price {
+    font-size: 32px;
+    font-weight: 800;
+    color: #38bdf8;
+    letter-spacing: -1px;
+  }
 
-    a {
-      text-decoration: none !important;
+  .detail-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .spec-card {
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .spec-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .spec-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .ai-bio-card {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(15, 23, 42, 0.4) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .ai-bio-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #60a5fa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .ai-bio-text {
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .detail-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .detail-container {
+      grid-template-columns: 1fr;
     }
-  </style>
-  <div class="car-card">
+    .detail-image-box {
+      height: 280px;
+    }
+  }
+</style>
+
+<div class="detail-breadcrumb">
+  <a href="{% url 'cars_list' %}">← Voltar ao Showroom de Veículos</a>
+</div>
+
+<div class="detail-container">
+  <div class="detail-image-box">
     {% if object.photo %}
-    <img src="{{ object.photo.url }}" alt="{{ object.model }} - {{ object.brand }}" style="width:300px; height:200px;">
+      <img src="{{ object.photo.url }}" alt="{{ object.brand.name }} {{ object.model }}" class="detail-image">
     {% else %}
-    <img src="https://via.placeholder.com/300x200.png?text=Foto+Indisponível" alt="Foto não disponível">
-    {% endif %}
-    <h2>{{ object.brand }} {{ object.model }}</h2>
-    <p><strong>Ano de fabricação:</strong> {{ object.factory_year }}</p>
-    <p><strong>Ano do modelo:</strong> {{ object.model_year }}</p>
-    <p><strong>Placa:</strong> {{ object.plate }}</p>
-    <p><strong>Preço:</strong> R$ {{ object.value }}</p>
-    {% if object.bio %}
-    <p><strong>Bio:</strong> {{ object.bio }}</p>
+      <img src="https://via.placeholder.com/800x500.png?text=Showroom+AutoPrime" alt="Foto não disponível" class="detail-image">
     {% endif %}
   </div>
-  {% if user.is_authenticated %}
-    <div class="buttons-container">
-      <a href="{% url 'car_update' pk=object.pk %}" class="btn btn-primary">Editar</a>
-      <a href="{% url 'car_delete' pk=object.pk %}" class="btn btn-danger">Deletar</a>
+
+  <div class="detail-info">
+    <div>
+      <div class="detail-header">
+        <div class="detail-brand">{{ object.brand.name }}</div>
+        <h1 class="detail-title">{{ object.model }}</h1>
+        <div class="detail-price-box">
+          <span class="detail-price">R$ {{ object.value|floatformat:2 }}</span>
+          <span style="color: var(--text-muted); font-size: 13px;">(Preço à vista com documentação inclusa)</span>
+        </div>
+      </div>
+
+      <div class="detail-specs-grid">
+        <div class="spec-card">
+          <div class="spec-label">Ano de Fabricação / Modelo</div>
+          <div class="spec-value">{{ object.factory_year }} / {{ object.model_year }}</div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-label">Placa do Veículo (Mercosul)</div>
+          <div class="spec-value" style="color: #38bdf8;">{{ object.plate|default:'N/D' }}</div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-label">Fabricante / Marca</div>
+          <div class="spec-value">{{ object.brand.name }}</div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-label">Status no Estoque</div>
+          <div class="spec-value" style="color: var(--success);">🟢 Disponível no Showroom</div>
+        </div>
+      </div>
+
+      <div class="ai-bio-card">
+        <div class="ai-bio-title">
+          <span>🤖</span> Descrição Comercial por Inteligência Artificial (OpenAI GPT-4o)
+        </div>
+        <div class="ai-bio-text">
+          "{{ object.bio|default:'Veículo inspecionado e revisado por especialistas certificados, com laudo de procedência técnica e garantia estendida.' }}"
+        </div>
+      </div>
     </div>
-  {% endif %}
+
+    <div class="detail-actions">
+      {% if user.is_authenticated %}
+        <a href="{% url 'car_update' pk=object.pk %}" class="btn btn-primary">✏️ Editar Veículo</a>
+        <a href="{% url 'car_delete' pk=object.pk %}" class="btn btn-danger">🗑️ Remover do Estoque</a>
+      {% endif %}
+      <a href="{% url 'cars_list' %}" class="btn btn-secondary">⬅️ Catálogo Completo</a>
+    </div>
+  </div>
+</div>
 {% endblock %}
